@@ -1,0 +1,43 @@
+SOUNDCONNECT PRO — INSTALLATION LOCALE XAMPP
+
+1) Décompresser le dossier « site » dans : C:\\xampp\\htdocs\\
+   Vous devez obtenir : C:\\xampp\\htdocs\\site\\index.html
+
+2) Ouvrir XAMPP Control Panel et démarrer Apache et MySQL.
+
+3) Ouvrir http://localhost/phpmyadmin
+   - Cliquer sur Importer.
+   - Sélectionner le fichier database.sql qui se trouve dans le dossier site.
+   - Cliquer sur Exécuter.
+   La base soundconnect_pro et ses tables users et posts seront créées.
+
+4) Ouvrir dans le navigateur : http://localhost/site/
+
+5) Créer un compte artiste depuis « Créer un compte », puis se connecter.
+   La connexion actuelle utilise l'adresse email et le numéro de téléphone, comme dans la version initiale.
+
+GESTION DES FICHIERS AUDIO/VIDÉO
+- Les fichiers publiés sont enregistrés dans le dossier site/uploads.
+- La limite applicative est de 200 Mo par fichier.
+- Si nécessaire, modifier dans C:\\xampp\\php\\php.ini :
+      upload_max_filesize = 220M
+      post_max_size = 230M
+      max_execution_time = 300
+      max_input_time = 300
+  Puis redémarrer Apache.
+- Vérifier que le dossier uploads est accessible en écriture par Apache.
+
+CONFIGURATION MYSQL
+Le fichier config.php utilise par défaut XAMPP : utilisateur root et mot de passe vide.
+Si votre MySQL possède un mot de passe, modifiez les variables $username et $password.
+
+FONCTIONS INCLUSES
+- Création de compte artiste et connexion/déconnexion avec session PHP.
+- Publication de fichiers audio et vidéo, stockage sur le serveur.
+- Liste des publications, filtre audio/vidéo, recherche, lecture audio.
+- Modification et suppression de ses propres publications.
+- Tableau de bord, statistiques, liste des artistes et export CSV.
+- Interface responsive inspirée de la maquette fournie.
+
+IMPORTANT — AVANT UNE MISE EN LIGNE PUBLIQUE
+Cette version est prévue pour un environnement local de démonstration XAMPP. Le mécanisme de connexion email+téléphone est conservé de la version de départ et ne constitue pas une authentification forte. Avant toute mise en ligne publique, ajouter un vrai mot de passe avec password_hash/password_verify, protection CSRF, validation renforcée des fichiers, quotas, modération et sauvegardes.
